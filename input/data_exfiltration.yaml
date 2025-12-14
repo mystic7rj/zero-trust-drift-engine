@@ -1,0 +1,28 @@
+identity:
+  service: service-x
+  environment: prod
+
+request:
+  target_service: service-y
+  method: POST
+  path: /data/export
+  region: eu-west-1
+
+behavior:
+  rate_per_minute: 200
+  sequence:
+    - read
+    - read
+    - read
+    - admin_read
+    - delete
+    - write
+
+payload:
+  size_kb: 500
+  schema_match: 0.1
+
+context:
+  header_anomalies: 5
+  tenant_mismatch: true
+  runtime_posture_score: 5

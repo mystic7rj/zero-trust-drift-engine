@@ -1,0 +1,24 @@
+identity:
+  service: service-c
+  environment: prod
+
+request:
+  target_service: service-d
+  method: POST
+  path: /inventory/items
+  region: us-west-2
+
+behavior:
+  rate_per_minute: 85
+  sequence:
+    - login
+    - write
+
+payload:
+  size_kb: 15
+  schema_match: 0.85
+
+context:
+  header_anomalies: 1
+  tenant_mismatch: false
+  runtime_posture_score: 75

@@ -1,0 +1,24 @@
+identity:
+  service: service-a
+  environment: prod
+
+request:
+  target_service: service-b
+  method: GET
+  path: /inventory/items
+  region: us-east-1
+
+behavior:
+  rate_per_minute: 25
+  sequence:
+    - login
+    - read
+
+payload:
+  size_kb: 2
+  schema_match: 0.98
+
+context:
+  header_anomalies: 0
+  tenant_mismatch: false
+  runtime_posture_score: 95
